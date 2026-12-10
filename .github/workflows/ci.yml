@@ -152,3 +152,14 @@ jobs:
           name: coverage-report
           path: coverage/
           retention-days: 7
+
+  linecheck:
+    name: Line count
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run linecheck
+        uses: tupe12334/linecheck@v1.2.2
+        with:
+          version: "1.2.1"

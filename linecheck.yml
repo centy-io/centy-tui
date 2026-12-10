@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tupe12334/linecheck/main/schema/linecheck.schema.json
+
+# Per-file line limits, enforced in CI by the `linecheck` job.
+# Rules are first-match-wins: keep the specific entries above the broad ones.
+rules:
+  # Existing oversized files: capped at their current size so they can only
+  # shrink. Lower each cap as the file is split; delete the entry once it fits
+  # under the default Rust rule below.
+  - pattern: "src/app.rs"
+    warn: 200
+    error: 4295
+    error_message: "Ratcheted file grew — split it instead of adding to it"
+  - pattern: "src/state/app_state.rs"
+    warn: 200
+    error: 2163
+    error_message: "Ratcheted file grew — split it instead of adding to it"
+  - pattern: "src/daemon/client.rs"
+    warn: 200
+    error: 1309
+    error_message: "Ratcheted file grew — split it instead of adding to it"
+  - pattern: "src/state/forms/form_state.rs"
+    warn: 200
+    error: 804
+    error_message: "Ratcheted file grew — split it instead of adding to it"
+
+  - pattern: "**/*.rs"
+    warn: 200
+    warn_message: "Getting long — consider splitting into submodules"
+    error: 400
+    error_message: "Too large to review easily; split this file now"
+
+exclude:
+  - "target/**"
+  - "coverage/**"
+  - "Cargo.lock"
+  - "proto/**"
+  - "**/*.md"
+  - "**/*.json"
