@@ -115,11 +115,13 @@ pub fn render_worktree_dialog(frame: &mut Frame, action: &PendingWorktreeAction)
     frame.render_widget(dialog, dialog_area);
 }
 
-/// Truncate a string to a maximum length with ellipsis
+/// Truncate a string to a maximum display width (columns) with ellipsis
 fn truncate_string(s: &str, max_len: usize) -> String {
-    if s.len() <= max_len {
+    use unicode_truncate::UnicodeTruncateStr;
+    let (fits, _) = s.unicode_truncate(max_len);
+    if fits.len() == s.len() {
         s.to_string()
     } else {
-        format!("{}...", &s[..max_len.saturating_sub(3)])
+        format!("{}...", s.unicode_truncate(max_len.saturating_sub(3)).0)
     }
 }

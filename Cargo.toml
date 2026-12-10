@@ -19,6 +19,7 @@ cast_lossless = "warn"
 # TUI Framework
 ratatui = "0.29"
 crossterm = "0.28"
+unicode-truncate = "1"
 
 # Async runtime
 tokio = { version = "1", features = ["full"] }

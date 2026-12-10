@@ -85,12 +85,14 @@ pub fn draw_context_bar(frame: &mut Frame, area: Rect, app: &mut App) {
     frame.render_widget(paragraph, area);
 }
 
-/// Truncate a label if it exceeds max length
+/// Truncate a label if it exceeds max display width (columns)
 fn truncate_label(label: &str, max_len: usize) -> String {
-    if label.len() > max_len {
-        format!("{}...", &label[..max_len - 3])
-    } else {
+    use unicode_truncate::UnicodeTruncateStr;
+    let (fits, _) = label.unicode_truncate(max_len);
+    if fits.len() == label.len() {
         label.to_string()
+    } else {
+        format!("{}...", label.unicode_truncate(max_len.saturating_sub(3)).0)
     }
 }
 

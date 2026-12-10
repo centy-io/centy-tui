@@ -248,6 +248,7 @@ dependencies = [
  "tonic-build",
  "tracing",
  "tracing-subscriber",
+ "unicode-truncate",
  "uuid",
 ]
 
