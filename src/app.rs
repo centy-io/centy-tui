@@ -3552,18 +3552,27 @@ impl App {
     }
 }
 
-/// Truncate a string to a maximum length with ellipsis
+/// Truncate a string to a maximum display width (columns) with ellipsis
 fn truncate_str(s: &str, max_len: usize) -> String {
-    if s.len() <= max_len {
+    use unicode_truncate::UnicodeTruncateStr;
+    let (fits, _) = s.unicode_truncate(max_len);
+    if fits.len() == s.len() {
         s.to_string()
     } else {
-        format!("{}...", &s[..max_len.saturating_sub(3)])
+        format!("{}...", s.unicode_truncate(max_len.saturating_sub(3)).0)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn truncate_str_is_unicode_safe() {
+        let t = truncate_str("תיקון באג בהתחברות למערכת", 15); // cspell:disable-line
+        assert!(t.ends_with("..."));
+        assert_eq!(truncate_str("short", 30), "short");
+    }
     use crate::state::{ActionCategory, EntityAction, EntityActionsResponse};
 
     /// Test-only struct that mirrors App but doesn't require DaemonClient
